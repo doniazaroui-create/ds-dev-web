@@ -1,0 +1,21 @@
+# Build & Binaries
+target/
+*.class
+*.jar
+*.war
+
+# Node & Angular
+node_modules/
+.angular/
+dist/
+.npm/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

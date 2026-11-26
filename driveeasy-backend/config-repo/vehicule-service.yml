@@ -1,0 +1,12 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: vehicule-service
+
+driveeasy:
+  vehicule:
+    annee-maximale: 2026
+    prix-journalier-min: 10.0
+    seuil-maintenance-km: 120000

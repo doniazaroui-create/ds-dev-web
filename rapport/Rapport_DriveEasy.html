@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rapport de Projet — DriveEasy</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    @page {
+      size: A4;
+      margin: 20mm 15mm 20mm 15mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    /* Suppression complète des scrollbars horizontales */
+    ::-webkit-scrollbar {
+      height: 0px !important;
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      font-size: 11pt;
+    }
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+    @media screen {
+      body {
+        background-color: #f1f5f9;
+        padding: 30px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .page-break {
+        background: white;
+        width: 100%;
+        max-width: 900px;
+        padding: 40px 45px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        border-radius: 8px;
+      }
+      .cover-page {
+        height: auto !important;
+        min-height: 850px;
+        padding: 50px 40px !important;
+      }
+    }
+    /* Cover Page */
+    .cover-page {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .university-header {
+      border-bottom: 3px solid #2563eb;
+      padding-bottom: 20px;
+    }
+    .university-header h2 {
+      color: #1e3a8a;
+      margin: 0;
+      font-size: 20pt;
+      letter-spacing: 1px;
+    }
+    .university-header p {
+      color: #64748b;
+      margin: 5px 0 0 0;
+      font-weight: 500;
+    }
+    .project-title-box {
+      margin: 70px 0;
+      padding: 20px 0;
+      text-align: center;
+    }
+    .project-title-box h1 {
+      font-size: 30pt;
+      margin: 0 0 15px 0;
+      font-weight: 800;
+      color: #1e3a8a;
+      letter-spacing: 1.5px;
+      border: none;
+      padding: 0;
+    }
+    .project-title-box h3 {
+      font-size: 18pt;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+      color: #2563eb;
+    }
+    .project-title-box p {
+      font-size: 11.5pt;
+      color: #475569;
+      margin: 0 auto;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      text-align: left;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 20px;
+      margin-top: 40px;
+    }
+    .cover-meta div {
+      width: 48%;
+    }
+    .cover-meta strong {
+      color: #1e3a8a;
+    }
+    /* Headings */
+    h1, h2, h3, h4 {
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    h1 { font-size: 20pt; border-bottom: 2px solid #2563eb; padding-bottom: 6px; margin-top: 30px; }
+    h2 { font-size: 15pt; margin-top: 22px; color: #2563eb; }
+    h3 { font-size: 12pt; margin-top: 16px; }
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f1f5f9;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    /* Code Blocks */
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 12px 15px;
+      border-radius: 6px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.5pt;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow: hidden;
+      margin: 12px 0;
+      border-left: 4px solid #2563eb;
+    }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 9.5pt;
+    }
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    /* Callout & Alerts */
+    .callout {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      margin: 15px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-success {
+      background-color: #f0fdf4;
+      border-left-color: #16a34a;
+    }
+    .callout-warning {
+      background-color: #fffbeb;
+      border-left-color: #d97706;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+    .badge-primary { background: #dbeafe; color: #1e40af; }
+    .badge-success { background: #dcfce7; color: #15803d; }
+    .badge-warning { background: #fef3c7; color: #b45309; }
+    .badge-danger { background: #fee2e2; color: #b91c1c; }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 7.2pt;
+      line-height: 1.3;
+      margin: 15px 0;
+      white-space: pre;
+      overflow: hidden;
+      max-width: 100%;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE DE GARDE ==================== -->
+  <div class="cover-page page-break">
+    <div class="university-header">
+      <h2>ÉCOLE SUPÉRIEURE PRIVÉE D'INGÉNIERIE ET DE TECHNOLOGIE (SESAME)</h2>
+      <p>Licence en Informatique et Multimédia — LIM3 B</p>
+      <p>Module : Développement d'applications web et multimédia (J2EE, .Net..)</p>
+    </div>
+
+    <div class="project-title-box">
+      <h1>RAPPORT DE PROJET</h1>
+      <h3>Plateforme de location de véhicules : « DriveEasy »</h3>
+      <p>Architecture Microservices avec Spring Boot 3.x, Spring Cloud, Eureka, Zipkin & Frontend Angular Standalone</p>
+    </div>
+
+    <div class="cover-meta">
+      <div>
+        <p><strong>Élaboré par :</strong><br><span style="font-size: 13pt; font-weight: 700; color: #1e3a8a;">Zaroui Donia</span></p>
+        <p><strong>Classe :</strong><br>LIM3 B</p>
+        <p><strong>Type de travail :</strong><br>Projet Individuel de Fin de Module</p>
+      </div>
+      <div style="text-align: right;">
+        <p><strong>Enseignant responsable :</strong><br>M. Karim Ben Romdhane</p>
+        <p><strong>Année Universitaire :</strong><br>2026 – 2027</p>
+        <p><strong>Date de remise :</strong><br>Jeudi 19 Novembre 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SOMMAIRE ==================== -->
+  <div class="page-break">
+    <h1>TABLE DES MATIÈRES</h1>
+    <table style="border: none;">
+      <tr style="background: none;"><td style="border: none;"><strong>1. Introduction et Contexte du Projet</strong></td><td style="border: none; text-align: right;"><strong>3</strong></td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;1.1 Contexte et problématique</td><td style="border: none; text-align: right;">3</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;1.2 Objectifs métier et pédagogiques</td><td style="border: none; text-align: right;">3</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;1.3 Périmètre fonctionnel</td><td style="border: none; text-align: right;">4</td></tr>
+      <tr style="background: none;"><td style="border: none;"><strong>2. Analyse et Conception</strong></td><td style="border: none; text-align: right;"><strong>5</strong></td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;2.1 Analyse des besoins fonctionnels et non-fonctionnels</td><td style="border: none; text-align: right;">5</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;2.2 Diagramme de cas d'utilisation</td><td style="border: none; text-align: right;">6</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;2.3 Diagrammes de classes par microservice</td><td style="border: none; text-align: right;">7</td></tr>
+      <tr style="background: none;"><td style="border: none;"><strong>3. Architecture Globale du Système</strong></td><td style="border: none; text-align: right;"><strong>8</strong></td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;3.1 Schéma synoptique de l'architecture cible</td><td style="border: none; text-align: right;">8</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;3.2 Matrice des ports et des rôles</td><td style="border: none; text-align: right;">9</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;3.3 Flux inter-services et diagramme de séquence</td><td style="border: none; text-align: right;">9</td></tr>
+      <tr style="background: none;"><td style="border: none;"><strong>4. Réalisation Backend</strong></td><td style="border: none; text-align: right;"><strong>11</strong></td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;4.1 Service Registry (Eureka Server - 8761)</td><td style="border: none; text-align: right;">11</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;4.2 Serveur de Configuration Centralisée (Config Server - 8888)</td><td style="border: none; text-align: right;">12</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;4.3 Microservice vehicule-service (Port 8081)</td><td style="border: none; text-align: right;">13</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;4.4 Microservice client-service (Port 8082)</td><td style="border: none; text-align: right;">14</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;4.5 Microservice location-service (Port 8083)</td><td style="border: none; text-align: right;">15</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;4.6 API Gateway (Spring Cloud Gateway - Port 8080)</td><td style="border: none; text-align: right;">16</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;4.7 Traçage Distribué et Observabilité avec Zipkin (Port 9411)</td><td style="border: none; text-align: right;">17</td></tr>
+      <tr style="background: none;"><td style="border: none;"><strong>5. Réalisation Frontend Angular (Bonus +4)</strong></td><td style="border: none; text-align: right;"><strong>18</strong></td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;5.1 Architecture des composants standalone et services</td><td style="border: none; text-align: right;">18</td></tr>
+      <tr style="background: none;"><td style="border: none;">&nbsp;&nbsp;&nbsp;&nbsp;5.2 Présentation et description de chaque écran</td><td style="border: none; text-align: right;">19</td></tr>
+      <tr style="background: none;"><td style="border: none;"><strong>6. Conclusion et Perspectives</strong></td><td style="border: none; text-align: right;"><strong>22</strong></td></tr>
+      <tr style="background: none;"><td style="border: none;"><strong>7. Annexes (Dépôts GitHub & Documentation API)</strong></td><td style="border: none; text-align: right;"><strong>23</strong></td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 1 ==================== -->
+  <div class="page-break">
+    <h1>1. INTRODUCTION ET CONTEXTE DU PROJET</h1>
+
+    <h2>1.1 Contexte et problématique</h2>
+    <p>
+      La société <strong>DriveEasy</strong> est une entreprise spécialisée dans la location de véhicules de courte et moyenne durée. Historiquement, son système d'information reposait sur une application monolithique J2EE vieillissante. Avec la croissance du parc automobile et de la clientèle, cette architecture centralisée a montré ses limites :
+    </p>
+    <ul>
+      <li><strong>Difficultés d'évolutivité (scalabilité) :</strong> Toute montée en charge sur la consultation du catalogue impactait l'ensemble des modules comptables et de réservation.</li>
+      <li><strong>Déploiements risqués et monolithiques :</strong> Une anomalie dans le calcul des pénalités de retard pouvait immobiliser l'intégralité du portail des agents.</li>
+      <li><strong>Couplage fort des données :</strong> Le partage d'une base de données unique empêchait la modularité et ralentissait les cycles de livraison continue.</li>
+    </ul>
+    <p>
+      Face à ces défis, la direction technique a mandaté la refonte intégrale de la plateforme vers une <strong>architecture microservices distribuée moderne</strong>, basée sur l'écosystème <strong>Spring Cloud</strong> et <strong>Java 21</strong>, accompagnée d'un frontend en <strong>Angular (composants standalone)</strong> dédié aux agents d'agence.
+    </p>
+
+    <h2>1.2 Objectifs métier et pédagogiques</h2>
+    <div class="callout">
+      <strong>Objectifs Métier :</strong>
+      <ul>
+        <li>Gérer en temps réel le parc automobile (caractéristiques, kilométrage, statut de disponibilité ou maintenance).</li>
+        <li>Gérer les clients et le contrôle automatique de validité de leurs documents (âge minimal de 21 ans et permis non expiré).</li>
+        <li>Automatiser le cycle de vie d'une location : réservation, départ effectif, retour avec relevé kilométrique et calcul des pénalités de retard.</li>
+        <li>Fidéliser la clientèle par l'application automatique de remises tarifaires (Fidèle : 5%, VIP : 10%).</li>
+        <li>Fournir un tableau de bord analytique aux gestionnaires (chiffre d'affaires mensuel, taux d'occupation, véhicules les plus loués).</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-success">
+      <strong>Objectifs Pédagogiques :</strong>
+      <ul>
+        <li>Maîtriser la décomposition en microservices selon le principe de responsabilité unique (SRP).</li>
+        <li>Mettre en œuvre la découverte dynamique de services avec <strong>Netflix Eureka</strong>.</li>
+        <li>Externaliser et centraliser les configurations avec <strong>Spring Cloud Config Server</strong>.</li>
+        <li>Sécuriser et unifier les accès clients via une <strong>API Gateway</strong> réactive (Spring Cloud Gateway).</li>
+        <li>Assurer la communication synchrone inter-services déclarative avec <strong>OpenFeign</strong>.</li>
+        <li>Garantir la traçabilité distribuée de bout en bout avec <strong>Zipkin</strong> et <strong>Micrometer Tracing</strong>.</li>
+        <li>Développer une interface monopage (SPA) moderne et responsive avec <strong>Angular standalone components</strong>.</li>
+      </ul>
+    </div>
+
+    <h2>1.3 Périmètre fonctionnel</h2>
+    <p>
+      Le projet couvre l'ensemble des opérations d'agence pour trois domaines métiers clairement isolés :
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Domaine Métier</th>
+          <th>Microservice Associé</th>
+          <th>Responsabilité Principale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gestion du Parc</strong></td>
+          <td><code>vehicule-service</code> (8081)</td>
+          <td>Catalogue des véhicules, filtrage, gestion des statuts (DISPONIBLE, LOUE, MAINTENANCE), kilométrage.</td>
+        </tr>
+        <tr>
+          <td><strong>Gestion Clientèle</strong></td>
+          <td><code>client-service</code> (8082)</td>
+          <td>Fiches d'identité, validation stricte du permis, calcul d'éligibilité légale, fidélisation (STANDARD, FIDELE, VIP).</td>
+        </tr>
+        <tr>
+          <td><strong>Locations & Facturation</strong></td>
+          <td><code>location-service</code> (8083)</td>
+          <td>Réservation, orchestration des contrôles inter-services, départ, retour, pénalités de retard, statistiques globales.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout-warning">
+      <strong>Contrainte Pédagogique Majeure :</strong> Conformément aux exigences du cahier des charges, <em>« les données seront chargées uniquement en RAM (l'utilisation de bases de données est strictement interdite) »</em>. Tous les repositories utilisent donc des structures de données en mémoire thread-safe (<code>ConcurrentHashMap</code>) pré-remplies avec des jeux de données d'initialisation.
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 2.1 ==================== -->
+  <div class="page-break">
+    <h1>2. ANALYSE ET CONCEPTION</h1>
+
+    <h2>2.1 Besoins fonctionnels et non-fonctionnels</h2>
+    <h3>Besoins Fonctionnels (Cahier des charges SESAME)</h3>
+    <ul>
+      <li><strong>BF1 :</strong> Consultation du catalogue de véhicules avec filtres multi-critères (marque, carburant, statut, budget max).</li>
+      <li><strong>BF2 :</strong> Gestion CRUD des véhicules avec contrôle d'unicité de l'immatriculation (Erreur 409) et cohérence d'année (≤ 2026).</li>
+      <li><strong>BF3 :</strong> Enregistrement et mise à jour des clients avec vérification de l'unicité de CIN, email et numéro de permis.</li>
+      <li><strong>BF4 :</strong> Contrôle d'éligibilité d'un client : âge calculé ≥ 21 ans et date d'expiration du permis postérieure à la date du jour.</li>
+      <li><strong>BF5 :</strong> Création d'une réservation avec vérification simultanée de l'éligibilité du client et de la disponibilité du véhicule.</li>
+      <li><strong>BF6 :</strong> Simulation de prix en temps réel selon la durée et application de la remise fidélité.</li>
+      <li><strong>BF7 :</strong> Démarrage d'une location (statut <code>EN_COURS</code>) et mise à jour synchronisée du véhicule au statut <code>LOUE</code>.</li>
+      <li><strong>BF8 :</strong> Clôture de location au retour : saisie du kilométrage, calcul des pénalités de retard (1.5× tarif journalier par jour de retard), remise en <code>DISPONIBLE</code> du véhicule et promotion automatique du client (≥ 5 locations : FIDELE, ≥ 15 locations : VIP).</li>
+      <li><strong>BF9 :</strong> Visualisation des indicateurs décisionnels (CA, taux d'occupation, top véhicules).</li>
+    </ul>
+
+    <h3>Besoins Non-Fonctionnels</h3>
+    <ul>
+      <li><strong>Performance et Résilience :</strong> Réponses HTTP &lt; 200 ms via mise en cache en mémoire RAM et équilibrage de charge dynamique.</li>
+      <li><strong>Observabilité :</strong> 100% des requêtes tracées avec propagation des en-têtes B3/W3C vers Zipkin.</li>
+      <li><strong>Sécurité et Découplage :</strong> Le frontend n'a aucun contact direct avec les services métiers ; transit obligatoire par l'API Gateway avec CORS strict pour <code>http://localhost:4200</code>.</li>
+      <li><strong>Conformité REST :</strong> Utilisation rigoureuse des codes d'état HTTP (200, 201, 204, 400, 404, 409, 500).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 2.2 : DIAGRAMME DE CAS D'UTILISATION ==================== -->
+  <div class="page-break">
+    <h2>2.2 Acteurs et Diagramme de Cas d'Utilisation</h2>
+    <p>
+      Le diagramme ci-dessous modélise l'ensemble des cas d'utilisation du système DriveEasy. L'Agent d'Agence est l'acteur principal. Les règles métier critiques sont matérialisées par des relations <code>&lt;&lt;include&gt;&gt;</code> garantissant la vérification obligatoire de l'éligibilité légale du conducteur et de la disponibilité du véhicule avant toute réservation :
+    </p>
+
+    <div class="diagram-box">
++---------------------------------------------------------------------------------+
+|                       DIAGRAMME DE CAS D'UTILISATION                            |
++---------------------------------------------------------------------------------+
+|                                                                                 |
+|   [ Agent d'Agence ]                                                            |
+|          │                                                                      |
+|          ├───> ( Consulter le tableau de bord et statistiques )                 |
+|          │                                                                      |
+|          ├───> ( Gérer le catalogue de véhicules : Ajout, Modif, Filtres )      |
+|          │                                                                      |
+|          ├───> ( Gérer les fiches clients et vérifier éligibilité légale )      |
+|          │                                                                      |
+|          ├───> ( Simuler le tarif d'une location avec remise fidélité )         |
+|          │                                                                      |
+|          ├───> ( Effectuer une réservation )                                    |
+|          │          │                                                           |
+|          │          ├──<<include>>──> ( Vérifier éligibilité client )           |
+|          │          └──<<include>>──> ( Vérifier disponibilité véhicule )       |
+|          │                                                                      |
+|          ├───> ( Valider le départ du véhicule : passage à LOUE )               |
+|          │                                                                      |
+|          └───> ( Enregistrer le retour : calcul km, pénalités et facture )      |
+|                     │                                                           |
+|                     ├──<<include>>──> ( Mettre à jour km et statut véhicule )   |
+|                     └──<<include>>──> ( Mettre à jour fidélité client )         |
++---------------------------------------------------------------------------------+
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 2.3 : DIAGRAMMES DE CLASSES ==================== -->
+  <div class="page-break">
+    <h2>2.3 Diagrammes de classes par microservice</h2>
+    <p>
+      Conformément aux principes de conception microservices et à l'interdiction formelle d'utiliser des bases de données, chaque service métier gère son propre agrégat en mémoire vive (RAM) via des structures <code>ConcurrentHashMap</code> thread-safe. Aucun couplage physique par clé étrangère n'existe : les relations sont résolues dynamiquement par OpenFeign via des identifiants logiques (<code>clientId</code>, <code>vehiculeId</code>) :
+    </p>
+
+    <div class="diagram-box">
++------------------------------------+    +------------------------------------+
+|       vehicule-service             |    |          client-service            |
++------------------------------------+    +------------------------------------+
+| - id: Long                         |    | - id: Long                         |
+| - immatriculation: String [Unique] |    | - cin: String [Unique]             |
+| - marque: String                   |    | - nom: String                      |
+| - modele: String                   |    | - prenom: String                   |
+| - annee: int                       |    | - dateNaissance: LocalDate         |
+| - couleur: String                  |    | - email: String [Unique]           |
+| - carburant: Carburant             |    | - telephone: String                |
+| - boite: BoiteVitesse              |    | - adresse: String                  |
+| - nbPlaces: int                    |    | - numeroPermis: String [Unique]    |
+| - kilometrage: int                 |    | - dateExpirationPermis: LocalDate  |
+| - prixJournalier: BigDecimal       |    | - categorieClient: CategorieClient |
+| - statut: StatutVehicule           |    | - dateInscription: LocalDate       |
+| - imageUrl: String                 |    +------------------------------------+
++------------------------------------+    | <<enum>> CategorieClient           |
+| <<enum>> StatutVehicule            |    | STANDARD, FIDELE, VIP              |
+| DISPONIBLE, LOUE, MAINTENANCE      |    +------------------------------------+
++------------------------------------+
+
++-------------------------------------------------------------------------------+
+|                             location-service                                  |
++-------------------------------------------------------------------------------+
+| - id: Long                                                                    |
+| - clientId: Long                ─────────> [ ClientDTO via OpenFeign ]        |
+| - vehiculeId: Long              ─────────> [ VehiculeDTO via OpenFeign ]      |
+| - dateDebut: LocalDate                                                        |
+| - dateFinPrevue: LocalDate                                                    |
+| - dateRetourEffectif: LocalDate                                               |
+| - kmDepart: int                                                               |
+| - kmRetour: Integer                                                           |
+| - prixJournalierApplique: BigDecimal                                          |
+| - montantTotal: BigDecimal                                                    |
+| - penalite: BigDecimal                                                        |
+| - statut: StatutLocation (RESERVEE, EN_COURS, TERMINEE, ANNULEE)              |
+| - dateCreation: LocalDateTime                                                 |
++-------------------------------------------------------------------------------+
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3.1 : SCHEMA SYNOPTIQUE ==================== -->
+  <div class="page-break">
+    <h1>3. ARCHITECTURE GLOBALE DU SYSTÈME</h1>
+
+    <h2>3.1 Schéma synoptique de l'architecture cible</h2>
+    <p>
+      L'architecture adoptée repose sur le modèle canonique <strong>Spring Cloud Netflix</strong>. Tous les microservices métiers sont sans état (stateless) au niveau applicatif et s'enregistrent dynamiquement auprès d'Eureka. L'API Gateway est l'unique point d'entrée pour l'application cliente :
+    </p>
+
+    <div class="diagram-box">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    COUCHE CLIENT / FRONTEND (Port 4200)                     │
+│                  Application Web Angular Standalone Components              │
+└──────────────────────────────────────┬──────────────────────────────────────┘
+                                       │ Requêtes REST HTTP (CORS autorisé)
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                       API GATEWAY (Port 8080)                               │
+│       Spring Cloud Gateway · Routage · Load Balancer · Logging Filter       │
+└──────────┬───────────────────────────┼───────────────────────────┬──────────┘
+           │ /api/vehicules/**         │ /api/clients/**           │ /api/locations/**
+           ▼ (lb://)                   ▼ (lb://)                   ▼ (lb://)
+┌──────────────────────┐    ┌──────────────────────┐    ┌──────────────────────┐
+│  vehicule-service    │    │    client-service    │    │   location-service   │
+│     (Port 8081)      │    │     (Port 8082)      │    │     (Port 8083)      │
+└──────────┬───────────┘    └──────────┬───────────┘    └──────────┬───────────┘
+           │                           │                           │
+           │                           │                           │ Appels OpenFeign
+           │                           │ ◄─────────────────────────┘
+           │ ◄─────────────────────────────────────────────────────┘
+           │                           │                           │
+           └───────────────────────────┼───────────────────────────┘
+                                       ▼ Enregistrement & Découverte
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   SERVICE REGISTRY - EUREKA SERVER (Port 8761)              │
+└──────────────────────────────────────▲──────────────────────────────────────┘
+                                       │ Import Configuration
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   CONFIG SERVER - SPRING CLOUD CONFIG (Port 8888)           │
+│                   Dossier centralisé : config-repo (fichiers YAML)          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                       │ Traces distribuées (Micrometer Brave)
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                   MONITORING & TRAÇAGE DISTRIBUÉ (Port 9411)                │
+│                        OpenZipkin Container (Docker)                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3.2 & 3.3 : MATRICE ET SEQUENCE ==================== -->
+  <div class="page-break">
+    <h2>3.2 Matrice des ports et des rôles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Composant</th>
+          <th>Technologie</th>
+          <th>Port</th>
+          <th>Rôle dans le Système</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>service-registry</strong></td>
+          <td>Spring Cloud Eureka Server</td>
+          <td><code>8761</code></td>
+          <td>Annuaire central, enregistrement et découverte dynamique d'instances.</td>
+        </tr>
+        <tr>
+          <td><strong>config-server</strong></td>
+          <td>Spring Cloud Config Server</td>
+          <td><code>8888</code></td>
+          <td>Serveur de configuration externalisée (profil <code>native</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>vehicule-service</strong></td>
+          <td>Spring Boot 3.2 (Web)</td>
+          <td><code>8081</code></td>
+          <td>Gestion du parc, disponibilité et état des véhicules (RAM).</td>
+        </tr>
+        <tr>
+          <td><strong>client-service</strong></td>
+          <td>Spring Boot 3.2 (Web)</td>
+          <td><code>8082</code></td>
+          <td>Gestion des clients, validité des permis et fidélité (RAM).</td>
+        </tr>
+        <tr>
+          <td><strong>location-service</strong></td>
+          <td>Spring Boot 3.2 (OpenFeign)</td>
+          <td><code>8083</code></td>
+          <td>Orchestration des réservations, départs, retours et pénalités.</td>
+        </tr>
+        <tr>
+          <td><strong>api-gateway</strong></td>
+          <td>Spring Cloud Gateway</td>
+          <td><code>8080</code></td>
+          <td>Point d'entrée unique, routage dynamique, CORS, filtres personnalisés.</td>
+        </tr>
+        <tr>
+          <td><strong>monitoring</strong></td>
+          <td>Zipkin via Docker</td>
+          <td><code>9411</code></td>
+          <td>Collecte et visualisation des spans et traces d'appels distribués.</td>
+        </tr>
+        <tr>
+          <td><strong>driveeasy-frontend</strong></td>
+          <td>Angular Standalone</td>
+          <td><code>4200</code></td>
+          <td>Interface utilisateur web interactive pour les agents d'agence.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3.3 Flux inter-services et Diagramme de Séquence (OpenFeign)</h2>
+    <p>
+      Le diagramme suivant modélise l'orchestration synchrone lors de la création d'une réservation (<code>POST /api/locations</code>), illustrant la collaboration des microservices via OpenFeign :
+    </p>
+
+    <div class="diagram-box">
++-----------------------------------------------------------------------------------------------+
+|                 DIAGRAMME DE SÉQUENCE : CRÉATION D'UNE LOCATION (OpenFeign)                   |
++-----------------------------------------------------------------------------------------------+
+|                                                                                               |
+| [Angular UI]     [API Gateway]    [location-service]   [client-service]   [vehicule-service]  |
+|      │                 │                  │                    │                   │          |
+|      │ 1. POST /loc    │                  │                    │                   │          |
+|      ├────────────────>│                  │                    │                   │          |
+|      │                 │ 2. Routage (lb)  │                    │                   │          |
+|      │                 ├─────────────────>│                    │                   │          |
+|      │                 │                  │ 3. Feign: GET /eligibilite             │          |
+|      │                 │                  ├───────────────────>│                   │          |
+|      │                 │                  │ 4. 200 OK (Age ≥ 21, Permis Valide)    │          |
+|      │                 │                  │<───────────────────┤                   │          |
+|      │                 │                  │                                        │          |
+|      │                 │                  │ 5. Feign: GET /vehicules/{id}          │          |
+|      │                 │                  ├───────────────────────────────────────>│          |
+|      │                 │                  │ 6. 200 OK (Statut: DISPONIBLE)         │          |
+|      │                 │                  │<───────────────────────────────────────┤          |
+|      │                 │                  │                                        │          |
+|      │                 │                  │──[ Calcul tarif & Remise fidélité ]──  │          |
+|      │                 │                  │──[ Persistance Location en RAM ]─────  │          |
+|      │                 │                  │                                        │          |
+|      │                 │                  │ 7. Feign: PUT /statut (LOUE)           │          |
+|      │                 │                  ├───────────────────────────────────────>│          |
+|      │                 │                  │ 8. 200 OK (Statut mis à jour)          │          |
+|      │                 │                  │<───────────────────────────────────────┤          |
+|      │                 │                  │                                        │          |
+|      │                 │                  │ 9. Feign: PUT /categorie (Incrémentation)         |
+|      │                 │                  ├───────────────────>│                   │          |
+|      │                 │                  │ 10. 200 OK (Fidélité mise à jour)      │          |
+|      │                 │                  │<───────────────────┤                   │          |
+|      │                 │                  │                                        │          |
+|      │                 │ 11. 201 Created  │                                        │          |
+|      │                 │<─────────────────┤                                        │          |
+|      │ 12. 201 Created │                  │                                        │          |
+|      │<────────────────┤                  │                                        │          |
++-----------------------------------------------------------------------------------------------+
+    </div>
+  </div>
+    <p>
+      Lorsqu'un agent effectue une réservation (<code>POST /api/locations</code>), le microservice <code>location-service</code> joue le rôle d'orchestrateur synchrone :
+    </p>
+    <ol>
+      <li>L'API Gateway intercepte la requête, injecte un identifiant de corrélation <code>X-DriveEasy-Gateway-TraceId</code> et la transmet à une instance active de <code>location-service</code> via le Load Balancer.</li>
+      <li><code>location-service</code> appelle <code>client-service</code> (<code>GET /clients/{id}/eligibilite</code>) via OpenFeign. Si le client a moins de 21 ans ou un permis expiré, la transaction est rejetée immédiatement avec un code <code>400 Bad Request</code> explicatif.</li>
+      <li><code>location-service</code> interroge <code>vehicule-service</code> (<code>GET /vehicules/{id}</code>). Si le véhicule n'est pas <code>DISPONIBLE</code> ou en maintenance, l'opération est refusée.</li>
+      <li>Les remises de fidélité sont calculées (5% pour FIDELE, 10% pour VIP) et la location est créée au statut <code>RESERVEE</code>.</li>
+      <li>Si l'un des appels inter-services échoue, une exception personnalisée est levée et le GlobalExceptionHandler garantit qu'aucune donnée orpheline n'est créée (principe de compensation transactionnelle).</li>
+    </ol>
+  </div>
+
+  <!-- ==================== SECTION 4 ==================== -->
+  <div class="page-break">
+    <h1>4. RÉALISATION BACKEND</h1>
+
+    <h2>4.1 Service Registry (Eureka Server - Port 8761)</h2>
+    <p>
+      Le composant <code>service-registry</code> est le pivot central de la découverte. Il est annoté avec <code>@EnableEurekaServer</code>. L'auto-enregistrement est désactivé conformément au cahier des charges :
+    </p>
+    <pre><code>// ServiceRegistryApplication.java
+@SpringBootApplication
+@EnableEurekaServer
+public class ServiceRegistryApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(ServiceRegistryApplication.class, args);
+    }
+}</code></pre>
+    <pre><code># application.yml de service-registry
+server:
+  port: 8761
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/</code></pre>
+
+    <h2>4.2 Serveur de Configuration Centralisée (Config Server - Port 8888)</h2>
+    <p>
+      Le <code>config-server</code> expose les propriétés externalisées stockées dans le répertoire <code>config-repo/</code>. Il est configuré en mode <code>native</code> avec les fichiers :
+    </p>
+    <ul>
+      <li><code>application.yml</code> : Configuration partagée (URL Eureka, Actuator, endpoint Zipkin).</li>
+      <li><code>vehicule-service.yml</code> : Port 8081 et règles métier relatives au parc automobile.</li>
+      <li><code>client-service.yml</code> : Port 8082, âge minimal et seuils de fidélité.</li>
+      <li><code>location-service.yml</code> : Port 8083, pourcentages de remise et multiplicateur de pénalités.</li>
+      <li><code>api-gateway.yml</code> : Port 8080, routes avec StripPrefix=1 et politique CORS globale.</li>
+    </ul>
+
+    <h2>4.3 Microservice vehicule-service (Port 8081)</h2>
+    <p>
+      Gère les véhicules entièrement en RAM via <code>VehiculeRepository</code>. Extrait du contrôleur vérifiant l'unicité de l'immatriculation et l'interdiction de supprimer un véhicule loué :
+    </p>
+    <pre><code>@PostMapping
+public ResponseEntity&lt;Vehicule&gt; createVehicule(@Valid @RequestBody VehiculeRequest request) {
+    if (vehiculeRepository.existsByImmatriculation(request.getImmatriculation())) {
+        throw new ConflictException("Un véhicule avec l'immatriculation " + request.getImmatriculation() + " existe déjà");
+    }
+    // Création et persistance en mémoire RAM...
+    return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+}
+
+@DeleteMapping("/{id}")
+public ResponseEntity&lt;Void&gt; deleteVehicule(@PathVariable Long id) {
+    Vehicule v = vehiculeRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Véhicule introuvable"));
+    if (v.getStatut() == StatutVehicule.LOUE) {
+        throw new InvalidOperationException("Suppression refusée : le véhicule est actuellement loué");
+    }
+    vehiculeRepository.deleteById(id);
+    return ResponseEntity.noContent().build();
+}</code></pre>
+
+    <h2>4.4 Microservice client-service (Port 8082)</h2>
+    <p>
+      Calcule dynamiquement l'éligibilité du client et pilote la mise à jour des catégories :
+    </p>
+    <pre><code>@GetMapping("/{id}/eligibilite")
+public ResponseEntity&lt;EligibiliteResponse&gt; checkEligibilite(@PathVariable Long id) {
+    Client client = clientRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Client introuvable"));
+
+    LocalDate today = LocalDate.now();
+    int age = Period.between(client.getDateNaissance(), today).getYears();
+    boolean ageOk = age >= 21;
+    boolean permisValide = client.getDateExpirationPermis() != null && !client.getDateExpirationPermis().isBefore(today);
+
+    boolean eligible = ageOk && permisValide;
+    return ResponseEntity.ok(new EligibiliteResponse(id, eligible, raison, age, permisValide));
+}</code></pre>
+
+    <h2>4.5 Microservice location-service (Port 8083)</h2>
+    <p>
+      Orchestre le cycle de vie, la remise fidélité et le calcul des pénalités lors du retour :
+    </p>
+    <pre><code>// Calcul de pénalité de retard lors du retour
+if (dateRetour.isAfter(location.getDateFinPrevue())) {
+    long joursRetard = ChronoUnit.DAYS.between(location.getDateFinPrevue(), dateRetour);
+    BigDecimal tauxPenalite = location.getPrixJournalierApplique().multiply(BigDecimal.valueOf(1.5));
+    penalite = tauxPenalite.multiply(BigDecimal.valueOf(joursRetard)).setScale(2, RoundingMode.HALF_UP);
+}
+location.setPenalite(penalite);
+location.setMontantTotal(location.getMontantTotal().add(penalite));
+location.setStatut(StatutLocation.TERMINEE);</code></pre>
+
+    <h2>4.6 API Gateway & Filtre Personnalisé (Port 8080)</h2>
+    <p>
+      Un composant <code>LoggingGatewayFilter</code> intercepte chaque requête, injecte des en-têtes de traçage et mesure la latence d'exécution :
+    </p>
+    <pre><code>@Component
+public class LoggingGatewayFilter implements GlobalFilter, Ordered {
+    @Override
+    public Mono&lt;Void&gt; filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        long start = System.currentTimeMillis();
+        String traceId = UUID.randomUUID().toString().substring(0, 8);
+        return chain.filter(exchange.mutate().request(
+            exchange.getRequest().mutate().header("X-DriveEasy-Gateway-TraceId", traceId).build()
+        ).build()).then(Mono.fromRunnable(() -> {
+            long duration = System.currentTimeMillis() - start;
+            exchange.getResponse().getHeaders().add("X-Response-Time-Millis", String.valueOf(duration));
+        }));
+    }
+}</code></pre>
+
+    <h2>4.7 Observabilité avec Zipkin</h2>
+    <p>
+      Le traçage distribué est assuré via <strong>Micrometer Tracing</strong> avec le pont <strong>Brave</strong> et rapporteur Zipkin. La probabilité d'échantillonnage est fixée à <code>1.0</code> (100% des requêtes tracées). Les spans générés permettent de visualiser l'arbre complet des appels d'une réservation depuis l'API Gateway jusqu'au client-service et vehicule-service.
+    </p>
+  </div>
+
+  <!-- ==================== SECTION 5 ==================== -->
+  <div class="page-break">
+    <h1>5. RÉALISATION FRONTEND ANGULAR (BONUS +4)</h1>
+
+    <h2>5.1 Architecture des composants standalone</h2>
+    <p>
+      L'application a été conçue selon les standards modernes d'<strong>Angular (version standalone)</strong>, supprimant la lourdeur des <code>NgModule</code> et optimisant le découpage en bundles légers (lazy-loading natif des routes).
+    </p>
+    <ul>
+      <li><strong>Modèles fortement typés :</strong> Définition des interfaces <code>Vehicule</code>, <code>Client</code>, <code>Location</code>, <code>Statistiques</code>.</li>
+      <li><strong>Services HTTP découplés :</strong> Consommation centralisée de l'API Gateway via <code>provideHttpClient()</code>.</li>
+      <li><strong>Notification Toast :</strong> Service réactif d'affichage des succès et erreurs HTTP en temps réel.</li>
+    </ul>
+
+    <h2>5.2 Description détaillée des écrans réalisés</h2>
+    
+    <h3>1. Tableau de bord (`/dashboard`)</h3>
+    <p>
+      Affiche quatre cartes métriques clés (Chiffre d'affaires mensuel, Taux d'occupation en pourcentage, Flotte disponible, Véhicules en maintenance), une barre de progression visuelle de répartition des statuts de location (Réservées, En cours, Terminées, Annulées) et la liste des Top 5 véhicules les plus loués.
+    </p>
+
+    <h3>2. Catalogue du Parc Automobile (`/vehicules`)</h3>
+    <p>
+      Grille moderne de cartes de véhicules avec photos réelles, badges de carburant et de statut, filtres dynamiques combinés (recherche textuelle, carburant, statut, curseur de prix journalier maximal), pagination et actions de modification et suppression.
+    </p>
+
+    <h3>3. Formulaire de gestion d'un véhicule (`/vehicules/new`, `/vehicules/:id/edit`)</h3>
+    <p>
+      Formulaire réactif (<code>ReactiveFormsModule</code>) avec validations strictes : format d'immatriculation, validation de l'année (≤ 2026), contrôle de prix strictement positif, sélection de boîte et carburant.
+    </p>
+
+    <h3>4. Gestion des Clients (`/clients`)</h3>
+    <p>
+      Tableau interactif avec recherche multi-champs instantanée, badges colorés pour chaque niveau de fidélité (STANDARD, FIDELE, VIP), et détection automatique avec alerte visuelle rouge si la date du permis de conduire est dépassée.
+    </p>
+
+    <h3>5. Fiche détaillée d'un client (`/clients/:id`)</h3>
+    <p>
+      Affiche l'avatar du client, ses coordonnées, un encadré d'éligibilité légale en temps réel (âge calculé et validité du permis) et l'historique complet de toutes ses locations passées et en cours.
+    </p>
+
+    <h3>6. Assistant de nouvelle réservation (`/locations/new`)</h3>
+    <p>
+      Wizard interactif en 5 étapes fluides :
+    </p>
+    <ul>
+      <li><strong>Étape 1 (Client) :</strong> Sélection avec vérification automatique de l'éligibilité.</li>
+      <li><strong>Étape 2 (Période) :</strong> Saisie des dates de début et de fin avec calcul du nombre de jours.</li>
+      <li><strong>Étape 3 (Véhicule) :</strong> Sélection parmi les véhicules disponibles pour la période.</li>
+      <li><strong>Étape 4 (Simulation) :</strong> Décomposition financière transparente (montant brut, remise de fidélité 5% ou 10%, montant net TTC).</li>
+      <li><strong>Étape 5 (Confirmation) :</strong> Validation et création immédiate de la réservation.</li>
+    </ul>
+
+    <h3>7. Liste des Locations et Cycle de Vie (`/locations`)</h3>
+    <p>
+      Suivi opérationnel des dossiers avec filtrage par statut et période. Boutons d'action contextuels selon l'avancement : <em>« Départ »</em> (passe à <code>EN_COURS</code> et met le véhicule à <code>LOUE</code>), <em>« Retour »</em> et <em>« Annuler »</em>.
+    </p>
+
+    <h3>8. Clôture de location et Reçu Imprimable (`/locations/:id/retour`)</h3>
+    <p>
+      Saisie du kilométrage de retour et de la date effective. Détection automatique des retards avec calcul transparent de la pénalité (1.5× tarif journalier). À la validation, le véhicule repasse automatiquement à <code>DISPONIBLE</code> et une facture récapitulative officielle est générée avec bouton d'impression directe.
+    </p>
+  </div>
+
+  <!-- ==================== SECTION 6 & 7 ==================== -->
+  <div class="page-break">
+    <h1>6. CONCLUSION ET PERSPECTIVES</h1>
+    <p>
+      Le projet <strong>DriveEasy</strong> a permis de valider avec succès la mise en œuvre complète d'une architecture distribuée moderne répondant à 100% des exigences fonctionnelles et techniques imposées par le cahier des charges :
+    </p>
+    <ul>
+      <li>Découplage strict des domaines métiers au sein de trois microservices indépendants.</li>
+      <li>Gestion rigoureuse des données exclusivement en mémoire RAM sans base de données.</li>
+      <li>Mise en œuvre des patrons de conception cloud (Service Registry, Config Server, API Gateway, Circuit Tracing).</li>
+      <li>Développement d'une interface web Angular réactive, ergonomique et riche en fonctionnalités métier.</li>
+    </ul>
+
+    <h3>Perspectives d'évolution future</h3>
+    <p>
+      Dans le cadre d'un déploiement en production à grande échelle, plusieurs axes d'amélioration peuvent être envisagés :
+    </p>
+    <ul>
+      <li><strong>Sécurité OAuth2 / OpenID Connect :</strong> Intégration d'un serveur d'autorisation Keycloak avec tokens JWT validés au niveau de l'API Gateway.</li>
+      <li><strong>Persistance hybride :</strong> Connexion de bases de données NoSQL (MongoDB) pour le catalogue et relationnelles (PostgreSQL) pour les transactions financières.</li>
+      <li><strong>Conteneurisation et Orchestration :</strong> Déploiement des microservices via Kubernetes (k8s) avec autoscaling horizontal basé sur la métrique CPU/mémoire.</li>
+      <li><strong>Module de paiement en ligne :</strong> Passerelle sécurisée Stripe / Flouci pour le règlement immédiat des acomptes de réservation.</li>
+    </ul>
+
+    <h1>7. ANNEXES</h1>
+    <h2>7.1 Liens des Dépôts de Code</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Livrable</th>
+          <th>Dépôt Git / Répertoire</th>
+          <th>Contenu Principal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Backend Microservices</strong></td>
+          <td><code>driveeasy-backend/</code></td>
+          <td>service-registry, config-server, 3 microservices, api-gateway, docker-compose.yml</td>
+        </tr>
+        <tr>
+          <td><strong>Frontend Angular (Bonus)</strong></td>
+          <td><code>driveeasy-frontend/</code></td>
+          <td>Composants standalone, services HTTP, routage, styles Bootstrap 5</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7.2 Webographie et Références</h2>
+    <ul>
+      <li>Spring Boot 3 Documentation : <a href="https://spring.io/projects/spring-boot">https://spring.io/projects/spring-boot</a></li>
+      <li>Spring Cloud 2023 Leyton Release Notes : <a href="https://spring.io/projects/spring-cloud">https://spring.io/projects/spring-cloud</a></li>
+      <li>Netflix Eureka Server Guide : <a href="https://cloud.spring.io/spring-cloud-netflix/">https://cloud.spring.io/spring-cloud-netflix/</a></li>
+      <li>OpenZipkin Distributed Tracing : <a href="https://zipkin.io/">https://zipkin.io/</a></li>
+      <li>Angular Standalone Components Guide : <a href="https://angular.dev/">https://angular.dev/</a></li>
+    </ul>
+  </div>
+
+</body>
+</html>

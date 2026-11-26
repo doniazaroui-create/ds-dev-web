@@ -1,0 +1,24 @@
+<div class="d-flex flex-column min-vh-100">
+  <!-- Top Navigation Bar -->
+  <app-navbar></app-navbar>
+
+  <!-- Toast Notifications Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div *ngFor="let toast of notification.messages"
+         class="toast show align-items-center text-white border-0 mb-2 shadow"
+         [ngClass]="'bg-' + toast.type"
+         role="alert">
+      <div class="d-flex">
+        <div class="toast-body">
+          <strong>{{ toast.title }} :</strong> {{ toast.message }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="notification.remove(toast)"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main View Area -->
+  <main class="flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+</div>

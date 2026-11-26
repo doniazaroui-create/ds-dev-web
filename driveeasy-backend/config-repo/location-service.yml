@@ -1,0 +1,14 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: location-service
+
+driveeasy:
+  location:
+    remise-fidele: 0.05
+    remise-vip: 0.10
+    multiplicateur-penalite-retard: 1.5
+    seuil-promotion-fidele: 5
+    seuil-promotion-vip: 15
